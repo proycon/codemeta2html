@@ -72,11 +72,19 @@
         {% endif %}
         {% endfor %}
 
+        {% for title, ref in get_triples(g, targetres, CODEMETA.citeWith, contextgraph=contextgraph) %}
+        {% if ref %}
+        <li property="codemeta:citeWith" content="{{ ref }}">{% include 'reference.html' %}</li>
+        {% else %}
+        <li property="codemeta:citeWith">{{ title }}</li>
+        {% endif %}
+        {% endfor %}
+
         {% for title, ref in get_triples(g, targetres, SDO.citation, contextgraph=contextgraph) %}
         {% if ref %}
         <li property="schema:citation" content="{{ ref }}">{% include 'reference.html' %}</li>
         {% else %}
-        <li property="codemeta:citation">{{ title }}</li>
+        <li property="schema:citation">{{ title }}</li>
         {% endif %}
         {% endfor %}
         </ul>
@@ -141,7 +149,7 @@
             </dd>
             {% endif %}
 
-            {% if (targetres, SDO.softwareHelp, None) in g or (targetres, SDO.documentation, None) in g  %}
+            {% if (targetres, SDO.softwareHelp, None) in g or (targetres, SDO.documentation, None) in g or (targetres, CODEMETA.documentation, None) in g %}
             <dt class="documentation">Documentation</dt>
             <dd class="documentation">
             <ul>
@@ -156,6 +164,19 @@
             {% endif %}
             {% if g.value(targetres, SDO.documentation) %}
             {% for _,_, res2 in g.triples((targetres, SDO.documentation, None)) %}
+                {% if g.value(res2, SDO.name) and g.value(res2, SDO.url) %}
+                <li about="{{ res2 }}" typeof="{{ g.value(res2, RDF.type) }}"><i class="fa fa-book"></i>&nbsp;<a rel="schema:url" href="{{ g.value(res2, SDO.url) }}"><span property="schema:name">{{ g.value(res2, SDO.name) }}</span></a></li>
+                {% elif g.value(res2, SDO.url) %}
+                <li about="{{ res2 }}" typeof="{{ g.value(res2, RDF.type) }}"><i class="fa fa-book"></i>&nbsp;<a rel="schema:url" href="{{ g.value(res2, SDO.url) }}">{{ g.value(res2, SDO.url) }}</a></li>
+                {% elif res2 and res2.startswith("http") %}
+                <li><i class="fa fa-book"></i>&nbsp;<a rel="schema:documentation" href="{{ res2 }}">{{ res2 }}</a></li>
+                {% elif res2  %}
+                <li><i class="fa fa-book"></i>&nbsp;{{ res2 }}</li>
+                {% endif %}
+            {% endfor %}
+            {% endif %}
+            {% if g.value(targetres, CODEMETA.documentation) %}
+            {% for _,_, res2 in g.triples((targetres, CODEMETA.documentation, None)) %}
                 {% if g.value(res2, SDO.name) and g.value(res2, SDO.url) %}
                 <li about="{{ res2 }}" typeof="{{ g.value(res2, RDF.type) }}"><i class="fa fa-book"></i>&nbsp;<a rel="schema:url" href="{{ g.value(res2, SDO.url) }}"><span property="schema:name">{{ g.value(res2, SDO.name) }}</span></a></li>
                 {% elif g.value(res2, SDO.url) %}

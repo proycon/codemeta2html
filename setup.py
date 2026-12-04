@@ -8,7 +8,7 @@ def read(fname):
 
 setup(
     name = "codemeta2html",
-    version = "0.2.1", #also adapt in codemeta.json
+    version = "0.3.0", #also adapt in codemeta.json
     author = "Maarten van Gompel",
     author_email = "proycon@anaproy.nl",
     description = "Convert software metadata in codemeta to html for visualisation",
@@ -34,6 +34,6 @@ setup(
     zip_safe=False,
     include_package_data=True,
     package_data = { 'codemeta2html': ['templates/*.html','style/*.css', 'style/fa-*', 'style/*.js' ] },
-    install_requires=[ 'codemetapy >= 3.0.0','Jinja2 >= 2.9', 'rdflib'],
+    install_requires=[ 'codemetapy >= 4.0.0','Jinja2 >= 2.9', 'rdflib'],
     entry_points = {    'console_scripts': [ 'codemeta2html = codemeta2html.codemeta2html:main' ] },
 )

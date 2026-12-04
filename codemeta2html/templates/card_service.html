@@ -173,7 +173,21 @@
             <a href="{{ g.value(res2, SDO.url) }}"><i class="fa fa-book" title="Documentation: {{ g.value(res2, SDO.url) }}"></i></a>
             {% endif %}
         {% endfor %}
+        {% for _,_, res2 in chain(g.triples((targetres, CODEMETA.documentation, None)), g.triples((res, CODEMETA.documentation, None))) %}
+            {% if g.value(res2, SDO.name) and g.value(res2, SDO.url) %}
+            <a href="{{ g.value(res2, SDO.url) }}"><i class="fa fa-book" title="Documentation: {{ g.value(res2, SDO.name) }}"></i></a>
+            {% elif g.value(res2, SDO.url) %}
+            <a href="{{ g.value(res2, SDO.url) }}"><i class="fa fa-book" title="Documentation: {{ g.value(res2, SDO.url) }}"></i></a>
+            {% endif %}
+        {% endfor %}
         {% for title, res2 in chain(get_triples(g, targetres, CODEMETA.referencePublication),  get_triples(g, res, CODEMETA.referencePublication)) %}
+            {% if res2 and g.value(res2, SDO.url) %}
+            <a href="{{ g.value(res2, SDO.url) }}"><i class="fa fa-quote-right" title="Reference Publication: {{ title }}"></i></a>
+            {% else %}
+            <i class="fa fa-quote-right" title="Reference Publication: {{ title }}"></i>
+            {% endif %}
+        {% endfor %}
+        {% for title, res2 in chain(get_triples(g, targetres, CODEMETA.citeWith),  get_triples(g, res, CODEMETA.citeWith)) %}
             {% if res2 and g.value(res2, SDO.url) %}
             <a href="{{ g.value(res2, SDO.url) }}"><i class="fa fa-quote-right" title="Reference Publication: {{ title }}"></i></a>
             {% else %}
