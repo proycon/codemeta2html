@@ -1,11 +1,11 @@
 {
     "@context": [
-        "https://w3id.org/codemeta/3.0",
-        "http://schema.org",
-        "https://w3id.org/software-types",
-        "https://w3id.org/software-iodata"
+        "https://w3id.org/codemeta/4.0",
+        "https://schema.org",
+        "https://w3id.org/software-types/2.0.0",
+        "https://w3id.org/software-iodata/2.0.0"
     ],
-    "@id": "https://github.com/proycon/codemeta2html.git",
+    "@id": "https://codeberg.org/proycon/codemeta2html.git",
     "@type": "SoftwareSourceCode",
     "applicationCategory": "Software Development",
     "audience": {
@@ -24,7 +24,7 @@
         "givenName": "Maarten",
         "url": "https://proycon.anaproy.nl"
     },
-    "codeRepository": "https://github.com/proycon/codemeta2html.git",
+    "codeRepository": "https://codeberg.org/proycon/codemeta2html.git",
     "contributor": {
         "@id": "https://orcid.org/0000-0002-1046-0006",
         "@type": "Person",
@@ -37,7 +37,7 @@
         "url": "https://proycon.anaproy.nl"
     },
     "dateCreated": "2023-05-06T10:54:22Z+0200",
-    "dateModified": "2026-12-04T15:58:47Z+0100",
+    "dateModified": "2026-12-08T12:36:47Z+0100",
     "description": "Convert software metadata in codemeta to html for visualisation, can generate fully-fledged static sites that serve well as a portal for a collection of software",
     "developmentStatus": [ "https://www.repostatus.org/#active", "https://w3id.org/research-technology-readiness-levels#Level7ReleaseCandidate" ],
 	"funding": [
@@ -52,7 +52,7 @@
         }
 	],
     "identifier": "codemeta2html",
-    "issueTracker": "https://github.com/proycon/codemeta2html/issues",
+    "issueTracker": "https://codeberg.org/proycon/codemeta2html/issues",
     "keywords": [
         "metadata",
         "scientific",
@@ -96,7 +96,7 @@
             }
         }
     },
-    "readme": "https://github.com/proycon/codemeta2html/blob/README.md",
+    "readme": "https://codeberg.org/proycon/codemeta2html/raw/branch/master/README.md",
     "runtimePlatform": [
         "Python 3",
         "Python 3.7",
@@ -142,6 +142,6 @@
         "name": "codemeta2html",
         "runtimePlatform": "Python 3"
     }],
-    "url": "https://github.com/proycon/codemeta2html.git",
+    "url": "https://codeberg.org/proycon/codemeta2html.git",
     "version": "0.3.0"
 }
