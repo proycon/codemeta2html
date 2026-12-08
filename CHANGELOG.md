@@ -1,3 +1,8 @@
+# v0.3.0 - 2026-12-08
+
+* updated for codemeta 4.0, uses codemetapy 4.0.0
+* Migrated from github to codeberg
+
 # v0.2.1 - 2026-03-18
 
 * render linebreaks in descriptions ([CLARIAH/tool-discovery#65](https://github.com/CLARIAH/tool-discovery/issues/65))
