@@ -14,7 +14,7 @@ setup(
     description = "Convert software metadata in codemeta to html for visualisation",
     license = "GPL-3.0-only",
     keywords = [ "software metadata", "codemeta", "schema.org", "rdf", "linked data"],
-    url = "https://github.com/proycon/codemeta2html",
+    url = "https://codeberg.org/proycon/codemeta2html",
     packages=['codemeta2html'],
     long_description=read('README.md'),
     long_description_content_type='text/markdown',

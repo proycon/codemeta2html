@@ -1,5 +1,4 @@
 [![Project Status: Active -- The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![GitHub release](https://img.shields.io/github/release/proycon/codemeta2html.svg)](https://GitHub.com/proycon/codemeta2html/releases/)
 [![Latest release in the Python Package Index](https://img.shields.io/pypi/v/codemeta2html)](https://pypi.org/project/codemeta2html/)
  
 # Codemeta2html
@@ -8,7 +7,7 @@
 
 Codemeta2html is a command-line tool and software library to visualize software
 metadata in the [codemeta](https://codemeta.github.io) standard. This library
-builds on [codemetapy](https://github.com/proycon/codemetapy).
+builds on [codemetapy](https://codeberg.org/proycon/codemetapy).
 
 ### Features
 
@@ -24,7 +23,7 @@ builds on [codemetapy](https://github.com/proycon/codemetapy).
     * badges (aka shields) for GitHub, Repostatus
     * minimal amount of external web calls (only for github/gitlab badges and for external resources references directly by the software metadata itself)
     * minimal client-side javascript, also usable without (except for filtering)
-    * useful in combination with [codemeta-harvester](https://github.com/proycon/codemeta-harvester) to visualize the results of the harvest
+    * useful in combination with [codemeta-harvester](https://codeberg.org/proycon/codemeta-harvester) to visualize the results of the harvest
 
 ### Notes
 
@@ -32,7 +31,7 @@ builds on [codemetapy](https://github.com/proycon/codemetapy).
 resources (software projects), it does not scale well beyond that to thousands
 of resources.
 2. If you want a server-side solution that allows for live querying (using SPARQL),
-then use [codemeta-server](https://github.com/proycon/codemeta-server) instead
+then use [codemeta-server](https://codeberg.org/proycon/codemeta-server) instead
 (which has this project as main dependency).
 
 ## Installation
