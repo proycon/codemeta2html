@@ -447,7 +447,7 @@ def serialize_to_html(
             template = "page_generic.html"
         index = []
     else:
-        template = kwargs.get("indextemplate", "index.html")
+        template = kwargs.get("indextemplate", "cardindex.html")
         if isinstance(res, (list, tuple)):
             index = [
                 ("Selected resource(s)", True, [(x, g.value(x, SDO.name)) for x in res])
