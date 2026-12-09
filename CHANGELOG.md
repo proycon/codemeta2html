@@ -1,3 +1,7 @@
+# v0.3.1 - 2026-12-09
+
+* Fix: default index template was not set correctly
+
 # v0.3.0 - 2026-12-08
 
 * updated for codemeta 4.0, uses codemetapy 4.0.0
